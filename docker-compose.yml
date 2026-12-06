@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "6080:6080"
+    environment:
+      MARKOV_DATA_DIR: /data
+    volumes:
+      - markov_data:/data
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+
+volumes:
+  markov_data:
