@@ -2,9 +2,9 @@ import logging
 
 import pytest
 
-from markov_lab.core.document import Document
-from markov_lab.services import AppService
-from markov_lab.storage.database import Storage
+from markov.core.document import Document
+from markov.services import AppService
+from markov.storage.database import Storage
 
 
 @pytest.fixture
@@ -22,7 +22,7 @@ def service(storage):
 @pytest.fixture(autouse=True)
 def reset_logger():
     yield
-    logger = logging.getLogger("markov_lab")
+    logger = logging.getLogger("markov")
     for handler in list(logger.handlers):
         logger.removeHandler(handler)
         handler.close()

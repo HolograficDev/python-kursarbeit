@@ -30,7 +30,7 @@ from .render import describe_step, render_word_html
 from .theme import build_stylesheet, palette
 from .worker import RunWorker
 
-log = logging.getLogger("markov_lab.gui")
+log = logging.getLogger("markov.gui")
 
 TRACE_LIMIT = 5000
 PROGRESS_SCALE = 1000

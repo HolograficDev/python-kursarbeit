@@ -13,7 +13,7 @@ from .core.presets import Preset
 from .core.serialization import load_project, save_project
 from .storage.database import AlgorithmRecord, Storage
 
-log = logging.getLogger("markov_lab.service")
+log = logging.getLogger("markov.service")
 
 SESSION_KEY = "last_session"
 

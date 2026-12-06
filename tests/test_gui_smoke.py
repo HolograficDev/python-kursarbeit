@@ -8,9 +8,9 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PyQt6.QtWidgets import QApplication
 
-from markov_lab.core.markov import Rule
-from markov_lab.core.presets import get_preset
-from markov_lab.gui.main_window import MainWindow
+from markov.core.markov import Rule
+from markov.core.presets import get_preset
+from markov.gui.main_window import MainWindow
 
 
 @pytest.fixture(scope="module")

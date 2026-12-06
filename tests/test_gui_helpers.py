@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from markov_lab.config import resource_path
-from markov_lab.core.markov import Rule, run
-from markov_lab.gui.render import describe_step, render_word_html
-from markov_lab.gui.theme import DARK, LIGHT, build_stylesheet
+from markov.config import resource_path
+from markov.core.markov import Rule, run
+from markov.gui.render import describe_step, render_word_html
+from markov.gui.theme import DARK, LIGHT, build_stylesheet
 
 GUI_SOURCES = ["main_window.py", "worker.py", "animations.py"]
 REQUIRED_WIDGETS = {
@@ -47,7 +47,7 @@ def test_every_addaction_refers_to_existing_action_or_menu():
 
 def test_widgets_used_in_python_exist_in_ui():
     import re
-    source = (Path(__file__).parent.parent / "markov_lab" / "gui" / "main_window.py").read_text(encoding="utf-8")
+    source = (Path(__file__).parent.parent / "markov" / "gui" / "main_window.py").read_text(encoding="utf-8")
     used = set(re.findall(r"self\.((?:btn|table|line|combo|spin|slider|text|progress|label|list|tab)[A-Za-z]+)\b", source))
     ui = _ui_names("widget")
     missing = {name for name in used if name not in ui and not name.startswith(("labelStatus_",))}
@@ -57,14 +57,14 @@ def test_widgets_used_in_python_exist_in_ui():
 
 def test_actions_used_in_python_exist_in_ui():
     import re
-    source = (Path(__file__).parent.parent / "markov_lab" / "gui" / "main_window.py").read_text(encoding="utf-8")
+    source = (Path(__file__).parent.parent / "markov" / "gui" / "main_window.py").read_text(encoding="utf-8")
     used = set(re.findall(r"self\.(action[A-Z][A-Za-z]+)", source))
     assert used <= _ui_names("action")
 
 
 @pytest.mark.parametrize("name", GUI_SOURCES + ["render.py", "theme.py"])
 def test_gui_sources_compile(name):
-    path = Path(__file__).parent.parent / "markov_lab" / "gui" / name
+    path = Path(__file__).parent.parent / "markov" / "gui" / name
     compile(path.read_text(encoding="utf-8"), str(path), "exec")
 
 

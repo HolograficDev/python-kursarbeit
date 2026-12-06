@@ -26,7 +26,7 @@ def main() -> int:
     from .gui.main_window import MainWindow
 
     service = build_service()
-    logging.getLogger("markov_lab").info("Запуск приложения %s", APP_NAME)
+    logging.getLogger("markov").info("Запуск приложения %s", APP_NAME)
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
     window = MainWindow(service)

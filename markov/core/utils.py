@@ -8,7 +8,7 @@ from typing import Any, Callable, TypeVar
 F = TypeVar("F", bound=Callable[..., Any])
 
 
-def logged(logger_name: str = "markov_lab") -> Callable[[F], F]:
+def logged(logger_name: str = "markov") -> Callable[[F], F]:
     def decorator(func: F) -> F:
         @functools.wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:

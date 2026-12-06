@@ -1,6 +1,6 @@
 import pytest
 
-from markov_lab.storage.database import Storage
+from markov.storage.database import Storage
 
 
 def test_save_and_get_algorithm(storage):

@@ -3,10 +3,10 @@ import logging
 
 import pytest
 
-from markov_lab.core.markov import MarkovError, Rule, Status
-from markov_lab.core.presets import get_preset
-from markov_lab.core.serialization import ProjectFormatError, load_project
-from markov_lab.logs import setup_logging
+from markov.core.markov import MarkovError, Rule, Status
+from markov.core.presets import get_preset
+from markov.core.serialization import ProjectFormatError, load_project
+from markov.logs import setup_logging
 
 
 def test_run_records_history(service):
@@ -103,8 +103,8 @@ def test_logging_writes_file_and_database(tmp_path, storage):
     log_file = tmp_path / "logs" / "app.log"
     log_file.parent.mkdir()
     setup_logging(log_file, storage, console=False)
-    logging.getLogger("markov_lab.test").info("тестовое событие")
-    for handler in logging.getLogger("markov_lab").handlers:
+    logging.getLogger("markov.test").info("тестовое событие")
+    for handler in logging.getLogger("markov").handlers:
         handler.flush()
     assert "тестовое событие" in log_file.read_text(encoding="utf-8")
     assert any("тестовое событие" in e.message for e in storage.list_events())
@@ -112,7 +112,7 @@ def test_logging_writes_file_and_database(tmp_path, storage):
 
 def test_debug_messages_not_stored_in_database(tmp_path, storage):
     setup_logging(tmp_path / "a.log", storage, console=False)
-    logging.getLogger("markov_lab.test").debug("отладка")
+    logging.getLogger("markov.test").debug("отладка")
     assert not any("отладка" in e.message for e in storage.list_events())
 
 

@@ -7,7 +7,7 @@ from PyQt6.QtCore import QObject, QThread, pyqtSignal
 from ..core.markov import MarkovError
 from ..services import AppService
 
-log = logging.getLogger("markov_lab.worker")
+log = logging.getLogger("markov.worker")
 
 
 class RunWorker(QThread):

@@ -7,7 +7,7 @@ from typing import Optional
 
 from .storage.database import Storage
 
-LOGGER_NAME = "markov_lab"
+LOGGER_NAME = "markov"
 FORMAT = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
 
 

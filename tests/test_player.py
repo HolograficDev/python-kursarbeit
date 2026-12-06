@@ -1,5 +1,5 @@
-from markov_lab.core.markov import parse_rules, run
-from markov_lab.core.player import Player
+from markov.core.markov import parse_rules, run
+from markov.core.player import Player
 
 
 def make():

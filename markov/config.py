@@ -10,19 +10,19 @@ ENV_DATA_DIR = "MARKOV_DATA_DIR"
 
 def data_dir() -> Path:
     custom = os.environ.get(ENV_DATA_DIR)
-    base = Path(custom) if custom else Path.home() / ".markov_lab"
+    base = Path(custom) if custom else Path.home() / ".markov"
     base.mkdir(parents=True, exist_ok=True)
     return base
 
 
 def database_path() -> Path:
-    return data_dir() / "markov_lab.sqlite3"
+    return data_dir() / "markov.sqlite3"
 
 
 def log_path() -> Path:
     logs = data_dir() / "logs"
     logs.mkdir(parents=True, exist_ok=True)
-    return logs / "markov_lab.log"
+    return logs / "markov.log"
 
 
 def resource_path(*parts: str) -> Path:

@@ -1,11 +1,11 @@
 import pytest
 
-from markov_lab.core import markov
-from markov_lab.core.markov import (
+from markov.core import markov
+from markov.core.markov import (
     AlphabetError, Rule, RuleSyntaxError, Status, apply_once, format_rule,
     format_rules, iter_steps, parse_rule, parse_rules, run,
 )
-from markov_lab.core.presets import PRESETS
+from markov.core.presets import PRESETS
 
 
 def test_parse_simple_rule():
@@ -127,14 +127,14 @@ def test_presets_produce_expected_output(preset):
 
 @pytest.mark.parametrize("word", ["", "a", "ab", "ba", "aabb", "abababab"])
 def test_reverse_preset_matches_python_slicing(word):
-    from markov_lab.core.presets import get_preset
+    from markov.core.presets import get_preset
     preset = get_preset("reverse")
     assert run(preset.rules, word).output == word[::-1]
 
 
 @pytest.mark.parametrize("value", [0, 1, 2, 7, 8, 255, 1023])
 def test_binary_increment_matches_integer_arithmetic(value):
-    from markov_lab.core.presets import get_preset
+    from markov.core.presets import get_preset
     preset = get_preset("binary_inc")
     word = bin(value)[2:]
     assert run(preset.rules, word).output == bin(value + 1)[2:]
@@ -157,7 +157,7 @@ def test_status_titles_cover_all_statuses():
 
 
 def test_side_conversion_helpers():
-    from markov_lab.core.markov import side_to_text, text_to_side
+    from markov.core.markov import side_to_text, text_to_side
     assert side_to_text("") == "ε" and text_to_side("ε") == ""
     assert text_to_side(side_to_text(" ")) == " "
     assert text_to_side("ab") == "ab"

@@ -1,6 +1,6 @@
-from markov_lab.core.document import Document
-from markov_lab.core.markov import Rule
-from markov_lab.core.undo import Command, UndoStack
+from markov.core.document import Document
+from markov.core.markov import Rule
+from markov.core.undo import Command, UndoStack
 
 
 class Counter(Command):
