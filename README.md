@@ -1,8 +1,8 @@
-# Курсовая Работа
+﻿# Курсовая Работа
 # Реализация работы с текстом с применением нормальных алгорифмов Маркова
 
 Настольное приложение для работы с текстом при помощи нормальных алгорифмов Маркова.
-PyQt6, интерфейс из Qt Designer (`markov_lab/resources/main_window.ui`), стили QSS, анимации Qt,
+PyQt6, интерфейс из Qt Designer (`markov/resources/main_window.ui`), стили QSS, анимации Qt,
 хранение в SQLite, журналирование, отмена действий, контейнеризация Docker.
 
 ## Быстрый старт
@@ -11,7 +11,7 @@ PyQt6, интерфейс из Qt Designer (`markov_lab/resources/main_window.ui
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt -r requirements-dev.txt
-python -m markov_lab
+python -m markov
 ```
 
 ## Тесты
@@ -48,3 +48,4 @@ docker compose --profile test run --rm tests
 
 Синтаксис правил: `шаблон -> замена`, заключительная подстановка `шаблон ->. замена`,
 пустая строка — `ε`, строки с пробелами по краям — в двойных кавычках.
+

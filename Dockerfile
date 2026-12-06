@@ -1,4 +1,4 @@
-FROM python:3.12-slim AS base
+﻿FROM python:3.12-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 WORKDIR /app
@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY markov_lab ./markov_lab
+COPY markov ./markov
 COPY docker/supervisord.conf /etc/supervisor/conf.d/markov.conf
 ENV DISPLAY=:99 \
     QT_QPA_PLATFORM=xcb \
@@ -29,3 +29,4 @@ RUN mkdir -p /data /tmp/runtime-root && chmod 700 /tmp/runtime-root
 VOLUME ["/data"]
 EXPOSE 6080
 CMD ["supervisord", "-n", "-c", "/etc/supervisor/conf.d/markov.conf"]
+

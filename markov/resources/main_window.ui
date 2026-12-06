@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
@@ -55,7 +55,7 @@
           <item>
            <widget class="QComboBox" name="comboPreset">
             <property name="sizePolicy">
-             <sizepolicy hsizetype="Expanding" vsizetype="Fixed"/>
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
             </property>
            </widget>
           </item>
@@ -404,7 +404,7 @@
               <item>
                <widget class="QComboBox" name="comboLabelFilter">
                 <property name="sizePolicy">
-                 <sizepolicy hsizetype="Expanding" vsizetype="Fixed"/>
+                 <sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
                 </property>
                </widget>
               </item>
@@ -723,3 +723,4 @@
  <resources/>
  <connections/>
 </ui>
+

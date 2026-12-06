@@ -1,4 +1,4 @@
-import os
+﻿import os
 import time
 
 import pytest
@@ -48,7 +48,7 @@ def test_run_and_step_back(app, window):
     assert wait_until(app, lambda: window.player is not None)
     assert window.player.current_word == "11111"
     window.on_step_back()
-    assert window.player.current_word == "11111"
+    assert window.player.current_word == "111+11"
     window.on_reset()
     assert window.player.current_word == "111+11"
 
@@ -85,3 +85,4 @@ def test_save_to_db_through_service_updates_library(window):
     window.service.save_to_db("Тест")
     window.refresh_library()
     assert window.listAlgorithms.count() == 1
+
