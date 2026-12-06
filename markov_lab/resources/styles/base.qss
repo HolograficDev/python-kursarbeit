@@ -1,0 +1,169 @@
+QWidget {
+    background-color: $bg;
+    color: $text;
+    font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+    font-size: 10.5pt;
+}
+QMainWindow, QMenuBar, QStatusBar {
+    background-color: $bg;
+}
+QMenuBar::item:selected, QMenu::item:selected {
+    background-color: $accent;
+    color: $accent_text;
+}
+QMenu {
+    background-color: $panel;
+    border: 1px solid $border;
+}
+QGroupBox {
+    background-color: $panel;
+    border: 1px solid $border;
+    border-radius: 10px;
+    margin-top: 14px;
+    padding: 10px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 14px;
+    padding: 0 6px;
+    color: $muted;
+    background-color: $bg;
+}
+QLabel {
+    background-color: transparent;
+}
+QLabel[role="title"] {
+    font-size: 12pt;
+    font-weight: bold;
+    color: $accent;
+}
+QLabel[role="hint"] {
+    color: $muted;
+    font-size: 9pt;
+}
+QPushButton {
+    background-color: $button;
+    border: 1px solid $border;
+    border-radius: 8px;
+    padding: 7px 14px;
+}
+QPushButton:hover {
+    background-color: $button_hover;
+    border-color: $accent;
+}
+QPushButton:pressed {
+    background-color: $accent;
+    color: $accent_text;
+}
+QPushButton:disabled {
+    color: $muted;
+    background-color: $panel;
+}
+QPushButton[accent="true"] {
+    background-color: $accent;
+    color: $accent_text;
+    border: none;
+    font-weight: bold;
+}
+QPushButton[accent="true"]:hover {
+    background-color: $accent_hover;
+}
+QPushButton[danger="true"] {
+    color: $danger;
+    border-color: $danger;
+}
+QPushButton[danger="true"]:hover {
+    background-color: $danger;
+    color: $accent_text;
+}
+QLineEdit, QSpinBox, QComboBox, QTextBrowser {
+    background-color: $input;
+    border: 1px solid $border;
+    border-radius: 8px;
+    padding: 5px 8px;
+    selection-background-color: $accent;
+    selection-color: $accent_text;
+}
+QLineEdit:focus, QSpinBox:focus, QComboBox:focus {
+    border: 2px solid $accent;
+}
+QComboBox QAbstractItemView {
+    background-color: $input;
+    selection-background-color: $accent;
+    selection-color: $accent_text;
+}
+QTableWidget, QListWidget {
+    background-color: $input;
+    alternate-background-color: $row_alt;
+    border: 1px solid $border;
+    border-radius: 8px;
+    gridline-color: $border;
+    selection-background-color: $accent;
+    selection-color: $accent_text;
+}
+QHeaderView::section {
+    background-color: $button;
+    color: $text;
+    border: none;
+    border-right: 1px solid $border;
+    padding: 6px;
+    font-weight: bold;
+}
+QTabWidget::pane {
+    border: 1px solid $border;
+    border-radius: 8px;
+    top: -1px;
+}
+QTabBar::tab {
+    background-color: $panel;
+    border: 1px solid $border;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 7px 16px;
+    margin-right: 2px;
+}
+QTabBar::tab:selected {
+    background-color: $accent;
+    color: $accent_text;
+}
+QTabBar::tab:hover:!selected {
+    background-color: $button_hover;
+}
+QProgressBar {
+    background-color: $input;
+    border: 1px solid $border;
+    border-radius: 6px;
+    max-height: 10px;
+}
+QProgressBar::chunk {
+    background-color: $accent;
+    border-radius: 6px;
+}
+QSlider::groove:horizontal {
+    height: 6px;
+    background: $border;
+    border-radius: 3px;
+}
+QSlider::handle:horizontal {
+    background: $accent;
+    width: 16px;
+    margin: -6px 0;
+    border-radius: 8px;
+}
+QSplitter::handle {
+    background-color: $border;
+    width: 2px;
+}
+QScrollBar:vertical {
+    background: $bg;
+    width: 12px;
+}
+QScrollBar::handle:vertical {
+    background: $border;
+    border-radius: 6px;
+    min-height: 24px;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    height: 0px;
+}
